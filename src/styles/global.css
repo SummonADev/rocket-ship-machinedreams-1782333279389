@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #000010;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.8); }
+}
+
+@keyframes launch {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  30% { transform: translateY(-20px) rotate(-5deg); opacity: 1; }
+  100% { transform: translateY(-600px) rotate(10deg); opacity: 0; }
+}
+
+@keyframes flame {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+  50% { transform: scaleY(1.3) scaleX(0.8); opacity: 1; }
+}
+
+@keyframes floatRocket {
+  0%, 100% { transform: translateY(0px) rotate(-45deg); }
+  50% { transform: translateY(-20px) rotate(-45deg); }
+}
+
+@keyframes smoke {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+  100% { transform: translateY(60px) scale(2); opacity: 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(99,179,237,0.5), 0 0 20px rgba(99,179,237,0.3); }
+  50% { box-shadow: 0 0 20px rgba(99,179,237,0.9), 0 0 40px rgba(99,179,237,0.6); }
+}
+
+@keyframes counter {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.star { animation: twinkle var(--duration, 2s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.rocket-float { animation: floatRocket 3s ease-in-out infinite; }
+.flame-anim { animation: flame 0.15s ease-in-out infinite; }
+.launching { animation: launch 2s ease-in forwards; }
+.smoke-particle { animation: smoke 1s ease-out forwards; }
+.orbit-planet { animation: orbit var(--orbit-duration, 8s) linear infinite; }
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
